@@ -28,14 +28,23 @@ void acceleration.available().then(backends => self.postMessage({ type: "backend
 
 async function receive(message: Request) {
   if (message.type === "open") {
-    const bitmap = await createImageBitmap(message.source);
+    const bitmap = await createImageBitmap(message.source).catch(() => {
+      throw Error("This file could not be decoded. Try a supported image format.");
+    });
     if (bitmap.width * bitmap.height > 50_000_000 || Math.max(bitmap.width, bitmap.height) > 16384) {
       bitmap.close();
       throw Error("Choose an image under 50 megapixels and 16,384 pixels per side.");
     }
     const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
-    const next = canvasFrame(bitmap, Math.max(1, Math.round(bitmap.width * scale)), Math.max(1, Math.round(bitmap.height * scale)));
-    const nextAnalysis = analyze(next);
+    let next: Frame;
+    let nextAnalysis: ReturnType<typeof analyze>;
+    try {
+      next = canvasFrame(bitmap, Math.max(1, Math.round(bitmap.width * scale)), Math.max(1, Math.round(bitmap.height * scale)));
+      nextAnalysis = analyze(next);
+    } catch (error) {
+      bitmap.close();
+      throw error;
+    }
     original?.close();
     original = bitmap;
     generation = message.generation;
