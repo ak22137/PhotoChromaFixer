@@ -1,0 +1,700 @@
+# ChromaForge — Advanced Non-AI Computational Photography Engine
+
+## 1. Objective
+
+Act as a senior computer vision engineer, graphics programmer, software architect and frontend developer.
+
+Build a production-quality, browser-based computational photography and image processing application called **ChromaForge**.
+
+The application should provide advanced image manipulation, enhancement, color grading, lighting transformation and image restoration entirely through mathematical algorithms and traditional computer vision techniques.
+
+This must not be another basic image filter application. It should be a technically impressive computational photography engine suitable for a computer vision engineer's professional portfolio.
+
+### Mandatory constraints
+
+- No generative AI.
+- No pretrained machine learning or deep learning models.
+- No external image processing APIs.
+- No paid API dependencies.
+- All image processing must happen locally on the user's device.
+- Images must never be uploaded to a server.
+- The application must support offline processing after its assets have loaded.
+- Prioritize processing speed, image quality, memory efficiency and mathematical correctness.
+- Every advertised algorithm must be genuinely implemented.
+- Do not use placeholder functionality or simulated benchmark results.
+
+## 2. Technology stack
+
+Use the following technologies:
+
+- React and TypeScript
+- Vite
+- WebGPU compute shaders using WGSL
+- WebGL 2 as a compatible GPU fallback
+- WebAssembly for computationally expensive CPU operations
+- OpenCV.js where appropriate
+- HTML Canvas and OffscreenCanvas
+- Web Workers
+- IndexedDB for local project persistence
+
+Implement progressive hardware acceleration:
+
+1. WebGPU
+2. WebGL 2
+3. WebAssembly
+4. JavaScript CPU fallback
+
+Automatically select the most appropriate supported backend. Allow users to manually select backends for benchmarking.
+
+Design the application so it can be independently deployed on Vercel and integrated into JollyKit as a utility.
+
+## 3. Day-to-Night Transformation Engine
+
+Build an advanced procedural lighting transformation system.
+
+Do not implement this simply by reducing brightness and adding a blue overlay.
+
+Implement a multi-stage processing pipeline consisting of:
+
+- sRGB-to-linear color conversion
+- Scene luminance estimation
+- Adaptive exposure reduction
+- Gamma transformation
+- Local contrast preservation
+- Shadow enhancement
+- Highlight compression
+- Color temperature transformation
+- Selective saturation adjustment
+- Sky region segmentation
+- Artificial atmospheric scattering approximation
+- Blue-hour color grading
+- Procedural bloom
+- Selective artificial light enhancement
+
+Implement classical sky detection using HSV thresholds, position-based priors, edge detection, connected components and morphological refinement.
+
+Allow users to manually correct the generated sky and lighting masks.
+
+Provide presets:
+
+- Midnight
+- Moonlight
+- Blue hour
+- Twilight
+- Golden hour
+- Cloudy evening
+- Cyberpunk night
+- Rainy night
+- Cinematic darkness
+- Horror atmosphere
+- Desert sunset
+
+Provide sliders for moonlight intensity, ambient illumination, sky darkness, atmospheric haze, color temperature, artificial lighting, shadow intensity and bloom.
+
+Artificial lighting should only be introduced through detected or manually selected regions. Do not claim physically accurate scene reconstruction.
+
+## 4. Night-to-Day Enhancement
+
+Create a low-light recovery pipeline using:
+
+- Single-scale Retinex
+- Multi-scale Retinex
+- Multi-scale Retinex with color restoration
+- Adaptive gamma correction
+- CLAHE
+- Bilateral filtering
+- Local tone mapping
+- Shadow recovery
+- Noise suppression
+- White balance correction
+
+Explain within the application that completely lost or clipped image details cannot be recovered through conventional algorithms.
+
+## 5. Professional Color Transformation Engine
+
+Implement conversions between:
+
+- RGB
+- Linear RGB
+- HSV
+- HSL
+- XYZ
+- CIELAB
+- LCh
+- YCbCr
+- OKLab
+- OKLCH
+
+Provide professional color manipulation tools:
+
+- Hue rotation
+- Selective hue replacement
+- RGB channel curves
+- Luminance curves
+- Color wheels
+- Split toning
+- White balance
+- Color temperature
+- Tint
+- Gradient mapping
+- Selective saturation
+- Vibrance
+- Color isolation
+- Threshold-based color replacement
+
+Support 3D LUT files in .cube format with trilinear and tetrahedral interpolation.
+
+Allow users to create, import and export custom LUTs.
+
+## 6. Reference Image Color Transfer
+
+Allow users to upload two images.
+
+- Source image: The image to be modified.
+- Reference image: The desired color appearance.
+
+Implement:
+
+- Reinhard color transfer
+- RGB histogram matching
+- CIELAB histogram matching
+- Covariance-based color transfer
+- Principal component analysis-based color transformation
+- Optimal transport-inspired color distribution matching
+- Palette-based color mapping
+
+Extract the dominant colors from the reference image using K-means clustering and median-cut quantization.
+
+Provide controls for transfer strength, luminance preservation, highlight protection and shadow protection.
+
+## 7. Advanced Image Enhancement
+
+Implement the following mathematical image enhancement algorithms:
+
+### Contrast enhancement
+
+- Global histogram equalization
+- Adaptive histogram equalization
+- CLAHE
+- Logarithmic transformation
+- Gamma correction
+- Contrast stretching
+- Dynamic range compression
+- Local contrast enhancement
+
+### Sharpening
+
+- Unsharp masking
+- High-pass filtering
+- Laplacian sharpening
+- Edge-aware sharpening
+- High-boost filtering
+
+### Noise reduction
+
+- Gaussian filtering
+- Median filtering
+- Bilateral filtering
+- Guided filtering
+- Non-local means
+- Anisotropic diffusion
+- Wavelet thresholding
+
+Let users adjust algorithm parameters in real time.
+
+## 8. Classical Computer Vision Laboratory
+
+Create a dedicated laboratory mode that allows users to visualize and experiment with computer vision algorithms.
+
+Implement:
+
+### Edge detection
+
+- Sobel
+- Prewitt
+- Roberts Cross
+- Canny
+- Laplacian
+- Laplacian of Gaussian
+- Difference of Gaussians
+
+### Feature detection
+
+- Harris corners
+- Shi–Tomasi corners
+- FAST
+- ORB
+- Hough line transformation
+- Hough circle transformation
+
+### Image segmentation
+
+- Otsu thresholding
+- Adaptive thresholding
+- K-means clustering
+- Watershed segmentation
+- GrabCut
+- SLIC superpixels
+- Connected component analysis
+- Region growing
+
+### Mathematical morphology
+
+- Erosion
+- Dilation
+- Opening
+- Closing
+- Morphological gradient
+- Top-hat transformation
+- Black-hat transformation
+
+Display intermediate algorithm outputs, detected features, segmentation boundaries and processing statistics.
+
+## 9. Background Removal Without AI
+
+Implement interactive background removal using:
+
+- GrabCut
+- Flood fill
+- Chroma-key segmentation
+- Color-distance segmentation in CIELAB
+- Watershed segmentation
+- Connected component analysis
+- Morphological mask refinement
+- Feathering and alpha matting
+
+Allow users to mark foreground and background using brushes.
+
+Include edge refinement, mask smoothing and transparent PNG export.
+
+## 10. Content-Aware Image Resizing
+
+Implement seam carving using dynamic programming.
+
+Support:
+
+- Content-aware horizontal resizing
+- Content-aware vertical resizing
+- Gradient-based energy maps
+- Forward-energy seam carving
+- Protected regions
+- Preferred removal regions
+- Real-time seam visualization
+
+Allow users to view the calculated energy map and the seams selected by the algorithm.
+
+Compare seam carving against nearest-neighbor, bilinear, bicubic and Lanczos resizing.
+
+## 11. Object Removal and Image Restoration
+
+Implement traditional image inpainting algorithms:
+
+- Telea inpainting
+- Navier–Stokes inpainting
+- Patch-based texture synthesis
+
+Allow users to paint over unwanted regions and reconstruct them using neighboring pixels.
+
+Also implement:
+
+- Wiener deconvolution
+- Richardson–Lucy deconvolution
+- Motion blur correction with an estimated or user-specified blur kernel
+- JPEG artifact reduction
+- Scratch removal
+- Faded photograph enhancement
+
+Include realistic warnings where large missing areas or severe blur cannot be accurately restored without additional information.
+
+## 12. Atmospheric and Weather Effects
+
+Build procedural image effects using mathematical models.
+
+Features:
+
+- Fog generation
+- Haze removal
+- Rain simulation
+- Snow simulation
+- Dust
+- Film grain
+- Lens flare
+- Vignette
+- Chromatic aberration
+- Depth-of-field approximation
+- Light rays
+- Motion blur
+
+Implement dark channel prior-based dehazing and atmospheric scattering estimation.
+
+For depth-dependent effects, use manually supplied depth maps or clearly labeled approximate depth heuristics. Do not claim accurate monocular depth reconstruction.
+
+## 13. Computational Photography
+
+Implement advanced multi-image processing tools.
+
+### HDR photography
+
+- Multi-exposure alignment
+- Exposure fusion
+- Mertens exposure fusion
+- Reinhard tone mapping
+- Drago tone mapping
+
+### Panorama stitching
+
+- ORB feature extraction
+- Feature matching
+- RANSAC
+- Homography estimation
+- Perspective warping
+- Multi-band blending
+- Exposure compensation
+
+### Image blending
+
+- Alpha blending
+- Gaussian pyramids
+- Laplacian pyramids
+- Poisson blending
+- Gradient-domain compositing
+
+### Multi-image noise reduction
+
+Align several photographs of the same scene using classical registration methods and combine them to reduce noise.
+
+## 14. Frequency Domain Laboratory
+
+Implement Fourier-based image processing using FFT and inverse FFT.
+
+Provide:
+
+- Frequency spectrum visualization
+- Low-pass filtering
+- High-pass filtering
+- Band-pass filtering
+- Butterworth filters
+- Gaussian frequency filters
+- Notch filtering
+- Periodic noise removal
+- Frequency-domain sharpening
+
+Allow the user to interactively modify frequency masks and preview reconstructed images.
+
+Display magnitude and phase spectra separately.
+
+## 15. Non-Destructive Node-Based Processing Pipeline
+
+Build a visual node editor similar in functionality to professional node-based graphics tools, but with an original interface.
+
+Each image processing operation should be represented as an independent node.
+
+Example:
+
+Image Input → Retinex → White Balance → Sky Segmentation → Exposure Adjustment → Color Grading → Bloom → Export
+
+Users should be able to:
+
+- Add processing nodes
+- Connect nodes
+- Reorder operations
+- Change algorithm parameters
+- Disable individual nodes
+- Branch processing pipelines
+- Blend multiple processing branches
+- Save and load workflows
+- Export workflows as JSON
+
+Implement the pipeline using a directed acyclic graph.
+
+Add dependency tracking, topological sorting, intermediate result caching and incremental recomputation.
+
+Changing one node should not require recalculating unrelated nodes.
+
+## 16. GPU Acceleration
+
+Implement compute shaders for suitable operations, including:
+
+- Convolution
+- Color space conversion
+- Histogram generation
+- Gamma correction
+- LUT interpolation
+- Gaussian blur
+- Sobel filtering
+- Image blending
+- Morphological operations
+- Pixel-level transformations
+
+Implement:
+
+- Separable convolution
+- Shader pipeline caching
+- GPU texture reuse
+- Workgroup-level optimizations
+- Buffer pooling
+- Reduced GPU-to-CPU data transfers
+- Tiled processing for large images
+- Kernel fusion where appropriate
+
+Keep image data on the GPU between compatible operations to minimize unnecessary transfers.
+
+Maintain a high-precision CPU reference implementation for validating GPU output.
+
+## 17. Performance Benchmarking Dashboard
+
+Create a benchmark mode that runs identical image processing operations across available backends.
+
+Compare JavaScript CPU, WebAssembly, WebGL and WebGPU.
+
+Display:
+
+- Average execution time
+- Median execution time
+- P95 execution time
+- Megapixels processed per second
+- Estimated processing memory
+- GPU versus CPU speedup
+- Shader compilation time
+- End-to-end processing latency
+
+Support testing at:
+
+- 720p
+- 1080p
+- 1440p
+- 4K
+- 8K, where hardware limitations permit
+
+Separate initialization, upload, processing and readback times.
+
+Include warm-up runs and repeated trials.
+
+Generate downloadable benchmark reports with real measured results.
+
+Never hardcode fabricated performance numbers.
+
+## 18. Image Quality Evaluation
+
+Implement a quantitative image quality evaluation module.
+
+Calculate:
+
+- Mean squared error
+- Mean absolute error
+- PSNR
+- SSIM
+- Entropy
+- Contrast statistics
+- Histogram similarity
+- CIEDE2000 color difference
+- Edge preservation measurements
+
+Only use full-reference metrics when an appropriate reference image is supplied.
+
+Explain that these metrics do not universally determine aesthetic quality.
+
+Create visual comparison heatmaps and difference maps.
+
+## 19. Algorithm Explorer
+
+Every major algorithm should include an educational inspection panel showing:
+
+- Mathematical formula
+- Algorithm explanation
+- Adjustable parameters
+- Intermediate processing stages
+- Time complexity
+- Space complexity
+- Current execution time
+- Visualization of relevant internal data
+
+For convolution filters, display the convolution matrix.
+
+Allow users to create custom convolution kernels.
+
+For segmentation algorithms, visualize masks and regions.
+
+For seam carving, visualize the energy map and dynamic programming results.
+
+## 20. User Interface
+
+Build an original, polished professional image editing interface.
+
+### Layout
+
+Left sidebar:
+
+- Image enhancement
+- Lighting transformation
+- Color grading
+- Segmentation
+- Restoration
+- Computational photography
+- Effects
+- Algorithm laboratory
+
+Center workspace:
+
+- Main image canvas
+- Before-and-after comparison slider
+- Zoom and pan
+- Split-screen comparison
+- Mask painting tools
+- Full-screen preview
+
+Right sidebar:
+
+- Algorithm parameters
+- Histogram
+- RGB curves
+- Color wheels
+- Processing statistics
+- Layer and mask controls
+
+Bottom panel:
+
+- Node editor
+- Processing history
+- Benchmark results
+
+Use a professional dark theme with restrained accent colors, responsive layouts, keyboard shortcuts, accessible controls and smooth interactions.
+
+Do not create unnecessary landing-page elements. Prioritize the functional editor.
+
+## 21. Export and Project Management
+
+Support:
+
+- PNG
+- JPEG
+- WebP
+- Supported AVIF encoding when available
+- Transparent PNG
+- JSON processing workflows
+- LUT export
+- Batch image processing
+- ZIP export of batch results
+
+Provide export resolution and quality controls.
+
+Support undo and redo, local autosave, project restoration and reusable custom presets.
+
+Maintain the original uploaded image without destructive modifications.
+
+## 22. Software Architecture
+
+Separate the codebase into the following modules:
+
+- Image processing core
+- GPU abstraction layer
+- CPU reference algorithms
+- WebAssembly operations
+- Shader library
+- Color management
+- Processing graph executor
+- Worker scheduling
+- Image decoding and encoding
+- Benchmarking
+- Quality evaluation
+- Frontend components
+- Project storage
+- Automated tests
+
+Create a standalone, reusable TypeScript image processing library.
+
+Expose a clean programmatic API so other applications can import individual algorithms or complete processing pipelines.
+
+Document the architecture, public interfaces and algorithm implementation details.
+
+## 23. Testing and Validation
+
+Implement:
+
+- Unit tests for mathematical operations
+- Known-value color conversion tests
+- CPU versus GPU numerical consistency tests
+- Edge-case tests
+- Image processing regression tests
+- Visual regression tests
+- Browser compatibility tests
+- Performance regression tests
+- Memory leak detection
+- Large-image stress tests
+
+Use synthetic images and appropriately licensed test photographs.
+
+Test grayscale images, transparent images, small images, odd resolutions, extreme brightness values and unsupported GPU environments.
+
+Handle GPU device loss gracefully.
+
+## 24. Implementation roadmap
+
+Develop the project incrementally.
+
+Phase 1:
+
+- Core architecture
+- Image import and export
+- GPU backend detection
+- Basic image editor
+- Day-to-night conversion
+- Color grading
+- Before-and-after preview
+
+Phase 2:
+
+- Enhancement algorithms
+- Color transfer
+- Segmentation
+- Background removal
+- Retinex
+- Dehazing
+
+Phase 3:
+
+- GPU acceleration
+- Processing graph
+- Node editor
+- Benchmark dashboard
+- Image quality evaluation
+
+Phase 4:
+
+- Seam carving
+- Image restoration
+- Frequency domain laboratory
+- Algorithm explorer
+
+Phase 5:
+
+- HDR fusion
+- Panorama stitching
+- Image blending
+- Batch processing
+- Full optimization and testing
+
+Complete and validate each phase before proceeding to the next.
+
+Prioritize correctness and quality over implementing a large number of incomplete features.
+
+## 25. Final deliverables
+
+Deliver:
+
+- Complete working source code
+- Production-ready web application
+- Reusable image processing library
+- Comprehensive README
+- Architecture diagrams
+- Algorithm documentation
+- GPU shader documentation
+- Real performance benchmark reports
+- Automated tests
+- Deployment instructions
+- Example processing workflows
+- Portfolio-ready project description
+
+The final application should demonstrate that sophisticated image manipulation and computational photography can be achieved through classical mathematical algorithms without artificial intelligence.
+
+Begin by inspecting the existing repository, establishing the architecture, creating the development roadmap and implementing Phase 1. Do not stop at planning or produce mock interfaces. Build and validate the actual functionality.
